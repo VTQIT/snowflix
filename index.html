@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Voice Agent Platform | White-Label Solution</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #0f0f1a 50%, #0a0a0c 100%);
+            color: #ffffff;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.2;
+            background: linear-gradient(135deg, #ffffff 0%, #a855f7 50%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 24px;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #a855f7, #3b82f6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 16px 40px;
+            font-size: 1.125rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #a855f7, #3b82f6);
+            color: white;
+            box-shadow: 0 4px 15px rgba(168, 85, 247, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(168, 85, 247, 0.4);
+        }
+
+        .btn-large {
+            padding: 18px 50px;
+            font-size: 1.25rem;
+        }
+
+        /* Language Badges */
+        .language-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin: 40px 0;
+        }
+
+        .language-badge {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            transition: all 0.2s;
+        }
+
+        .language-badge:hover {
+            border-color: #a855f7;
+            background: rgba(168, 85, 247, 0.1);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 32px;
+            text-align: center;
+            margin: 60px 0;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #a855f7;
+        }
+
+        .stat-label {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        /* Feature Cards */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            margin: 48px 0;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            padding: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            border-color: #a855f7;
+            transform: translateY(-4px);
+        }
+
+        /* Step Cards */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            margin: 48px 0;
+        }
+
+        .step-card {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.1), rgba(59, 130, 246, 0.05));
+            border-radius: 24px;
+            padding: 32px;
+            text-align: center;
+            border: 1px solid rgba(168, 85, 247, 0.3);
+        }
+
+        .step-number {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #a855f7, #3b82f6);
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 20px;
+        }
+
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin: 48px 0;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .testimonial-name {
+            font-weight: 700;
+            color: #a855f7;
+            margin-top: 16px;
+        }
+
+        .testimonial-amount {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #22c55e;
+        }
+
+        /* Pricing Box */
+        .pricing-box {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.15), rgba(59, 130, 246, 0.1));
+            border-radius: 32px;
+            padding: 48px;
+            text-align: center;
+            margin: 60px 0;
+            border: 1px solid rgba(168, 85, 247, 0.4);
+        }
+
+        .price {
+            font-size: 4rem;
+            font-weight: 800;
+        }
+
+        .price-small {
+            font-size: 1.5rem;
+        }
+
+        .urgency-badge {
+            background: #ef4444;
+            display: inline-block;
+            padding: 8px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        /* FAQ */
+        .faq-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 20px 24px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-question:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .faq-answer {
+            padding: 0 24px 20px 24px;
+            color: #94a3b8;
+            display: none;
+            line-height: 1.6;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        /* Sticky CTA */
+        .sticky-cta {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .sticky-cta .btn {
+            padding: 14px 28px;
+            font-size: 1rem;
+            box-shadow: 0 8px 30px rgba(168, 85, 247, 0.5);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 1.75rem; }
+            .pricing-box { padding: 32px 24px; }
+            .container { padding: 0 16px; }
+        }
+
+        /* Section spacing */
+        section {
+            padding: 80px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .text-center { text-align: center; }
+        .mt-2 { margin-top: 16px; }
+        .mb-2 { margin-bottom: 16px; }
+        .mb-4 { margin-bottom: 32px; }
+    </style>
+</head>
+<body>
+
+<div class="sticky-cta">
+    <a href="#" class="btn btn-primary">Get Lifetime Access →</a>
+</div>
+
+<div class="container">
+    <!-- Hero Section -->
+    <section>
+        <div class="text-center">
+            <div class="urgency-badge">🔥 Limited Lifetime Deal — 347 spots left</div>
+            <h1>Build & Sell AI TalkingBots<br>Under Your Own Brand</h1>
+            <p style="font-size: 1.25rem; color: #94a3b8; max-width: 700px; margin: 0 auto 32px;">
+                White-label AI voice platform • 52+ languages • <300ms latency<br>
+                Your logo. Your dashboard. Recurring revenue.
+            </p>
+            <a href="#" class="btn btn-primary btn-large">Start Your AI Agency → $67 Lifetime</a>
+            <p style="margin-top: 16px; font-size: 0.875rem; color: #64748b;">30-day money-back guarantee • No coding required</p>
+        </div>
+
+        <!-- Language Grid -->
+        <div class="language-grid">
+            <span class="language-badge">हिन्दी Hindi</span>
+            <span class="language-badge">العربية Arabic</span>
+            <span class="language-badge">தமிழ் Tamil</span>
+            <span class="language-badge">中文 Mandarin</span>
+            <span class="language-badge">Tagalog Filipino</span>
+            <span class="language-badge">Français French</span>
+            <span class="language-badge">Español Spanish</span>
+            <span class="language-badge">Bahasa Indonesian</span>
+            <span class="language-badge">اردو Urdu</span>
+            <span class="language-badge">বাংলা Bengali</span>
+            <span class="language-badge">日本語 Japanese</span>
+            <span class="language-badge">한국어 Korean</span>
+            <span class="language-badge">తెలుగు Telugu</span>
+            <span class="language-badge">ไทย Thai</span>
+            <span class="language-badge">Tiếng Việt Vietnamese</span>
+            <span class="language-badge">Deutsch German</span>
+            <span class="language-badge">Português Portuguese</span>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section>
+        <div class="stats-grid">
+            <div><div class="stat-number">847+</div><div class="stat-label">Agencies joined this month</div></div>
+            <div><div class="stat-number">52</div><div class="stat-label">Languages & dialects</div></div>
+            <div><div class="stat-number">&lt;300ms</div><div class="stat-label">Latency</div></div>
+            <div><div class="stat-number">85%</div><div class="stat-label">Profit margins</div></div>
+        </div>
+    </section>
+
+    <!-- What You're Selling -->
+    <section>
+        <div class="text-center mb-4">
+            <h2>What You're Selling</h2>
+            <p style="color: #94a3b8; font-size: 1.125rem;">15 minutes to set up. Clients pay you $500-2,000/month.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div style="font-size: 2.5rem; margin-bottom: 16px;">🎙️</div>
+                <h3>AI Voice Widget</h3>
+                <p style="color: #94a3b8;">Speech-to-speech conversations. Not text chatbots. Real voice.</p>
+            </div>
+            <div class="feature-card">
+                <div style="font-size: 2.5rem; margin-bottom: 16px;">🏷️</div>
+                <h3>Complete White-Label</h3>
+                <p style="color: #94a3b8;">Your logo. Your domain. Your dashboard. Clients never see our name.</p>
+            </div>
+            <div class="feature-card">
+                <div style="font-size: 2.5rem; margin-bottom: 16px;">💸</div>
+                <h3>Auto-Rebilling</h3>
+                <p style="color: #94a3b8;">Built-in subscription billing. You get paid automatically every month.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3-Step System -->
+    <section>
+        <div class="text-center mb-4">
+            <h2>The 3-Step System<br><span class="gradient-text">Our Top Agencies Use</span></h2>
+        </div>
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <h3>Build branded bot</h3>
+                <p style="color: #94a3b8;">15 minutes. Your logo, your colors. Looks like you spent $50K.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <h3>Free 30-day trial</h3>
+                <p style="color: #94a3b8;">Offer to 3-4 local businesses. Dentists, realtors, gyms say yes.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <h3>Collect recurring revenue</h3>
+                <p style="color: #94a3b8;">$500-2,000/month per client. 3 clients = $4,500/month.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Proof / Success Story -->
+    <section>
+        <div class="text-center mb-4">
+            <h2>One widget. One website.<br><span class="gradient-text">$5 Million in sales.</span></h2>
+            <p style="color: #94a3b8; max-width: 600px; margin: 0 auto;">The 3rd largest real estate developer in the Middle East — one AI voice widget sold 8 properties in 2.5 months.</p>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section>
+        <div class="text-center mb-4">
+            <h2>Real Results. Real Agency Owners.</h2>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-amount">$8,500/month</div>
+                <p style="margin: 12px 0; color: #94a3b8;">"8 clients in the first month. This system works."</p>
+                <div class="testimonial-name">— Eric, AI Agency</div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-amount">$6,000/month</div>
+                <p style="margin: 12px 0; color: #94a3b8;">"Scaled to $8K in 60 days. Best decision I made."</p>
+                <div class="testimonial-name">— Dominic, Sweden</div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-amount">$4,200/month</div>
+                <p style="margin: 12px 0; color: #94a3b8;">"First month — already profitable. Unbelievable."</p>
+                <div class="testimonial-name">— Christian Rivera</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section>
+        <div class="pricing-box">
+            <div class="urgency-badge">⚠️ 153 spots left — then $97/month</div>
+            <h2 style="margin-bottom: 16px;">Limited Lifetime Deal</h2>
+            <div class="price"><span class="price-small">$</span>67</div>
+            <p style="margin-bottom: 24px;">one time — lifetime access</p>
+            <ul style="list-style: none; margin-bottom: 32px; color: #94a3b8;">
+                <li>✓ Full white-label platform</li>
+                <li>✓ Unlimited sub-accounts</li>
+                <li>✓ Auto-rebilling system</li>
+                <li>✓ Private community + coaching</li>
+                <li>✓ 30-day money-back guarantee</li>
+            </ul>
+            <a href="#" class="btn btn-primary btn-large">Get Lifetime Access → $67</a>
+            <p style="margin-top: 16px; font-size: 0.8rem; color: #64748b;">After this deal closes: $97/month forever</p>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section>
+        <div class="text-center mb-4">
+            <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">Do I need coding skills? <span>+</span></div>
+            <div class="faq-answer">No. If you can copy and paste one line of code, you can do this. Setup takes 15 minutes. We provide video tutorials and live support.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">What makes this different from chatbots? <span>+</span></div>
+            <div class="faq-answer">This is a VOICE widget. Real conversations in 52+ languages with sub-300ms latency. Text chatbots have 3-8 second delays. Voice converts 3.8X better.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">Can I really sell this as my own product? <span>+</span></div>
+            <div class="faq-answer">100%. Your logo, your colors, your domain. Clients log into your branded dashboard. They never see our name.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">Is this really a one-time payment? <span>+</span></div>
+            <div class="faq-answer">Yes. $67 once. Lifetime access. No monthly fees. This is a limited offer — when we reach capacity, it becomes $97/month.</div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section style="border-bottom: none;">
+        <div class="text-center">
+            <h2>847 people already started.<br>The ones who move fast win.</h2>
+            <a href="#" class="btn btn-primary btn-large" style="margin: 32px 0;">Get Lifetime Access — $67 →</a>
+            <p style="color: #64748b;">30-day money-back guarantee • No questions asked</p>
+        </div>
+    </section>
+</div>
+
+<script>
+    // FAQ Accordion functionality
+    document.querySelectorAll('.faq-question').forEach(question => {
+        question.addEventListener('click', () => {
+            const faqItem = question.parentElement;
+            faqItem.classList.toggle('active');
+            
+            // Change the plus/minus icon
+            const span = question.querySelector('span');
+            if (faqItem.classList.contains('active')) {
+                span.textContent = '−';
+            } else {
+                span.textContent = '+';
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
